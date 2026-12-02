@@ -24,15 +24,14 @@ public class Main {
                     new Movie(2, "Interstellar", 2014, "SCI_FI"),
                     new Movie(3, "The Godfather", 1972, "DRAMA")
             ));
+
             System.out.println("=== SQLite (loadAll) ===");
             sourceStore.loadAll().forEach(System.out::println);
-
-            // 2. Migrar de SQLite a MySQL
             targetStore.store(sourceStore.loadAll());
+
             System.out.println("\n=== MySQL (loadAll tras migrar) ===");
             targetStore.loadAll().forEach(System.out::println);
 
-            // 3. Probar load(id) y loadByGenre en ambos
             System.out.println("\n=== Búsqueda por ID (1) ===");
             System.out.println("SQLite -> " + sourceStore.load(1));
             System.out.println("MySQL  -> " + targetStore.load(1));
